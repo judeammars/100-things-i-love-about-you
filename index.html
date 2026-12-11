@@ -89,7 +89,7 @@ if(typeof ResizeObserver!=='undefined')new ResizeObserver(resizeGame).observe(c)
 const fs=$('fullscreen');
 if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){fs.hidden=false;fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'Exit full screen':'Full screen';fs.setAttribute('aria-pressed',String(!!document.fullscreenElement));resizeGame()})}
 function sync(){ $('count').textContent=unlocked;$('progress').style.width=unlocked+'%';document.querySelector('.track').setAttribute('aria-valuenow',unlocked);collected=Math.max(collected,unlocked);try{localStorage.setItem(KEY,String(collected));localStorage.setItem(RUN_KEY,String(unlocked))}catch{}}
-const MUSIC_PATH='./Little_Wings_Little_Loves.mp3',MUSIC_KEY='little-loves-music-v1';
+const MUSIC_PATH='./Little_Wings_Little_Loves%20(1).mp3',MUSIC_KEY='little-loves-music-v1';
 const bgMusic=$('bgMusic'),musicButton=$('music');
 let musicEnabled=true,musicAvailable=false,musicPending=false,musicStarted=false;
 try{musicEnabled=localStorage.getItem(MUSIC_KEY)!=='off'}catch{}
