@@ -106,7 +106,7 @@ function reset(){y=H/2;v=-85;pipes=[gate(Math.min(W+10,BX+318))];fillGates();str
 function play(){mode='play';$('overlay').hidden=true;$('pause').disabled=false;startMusic()}
 function start(){reset();play()}
 function flap(){if(mode!=='play')return;v=-245;tone(320);startMusic()}
-function ending(){panel('end','100 / 100 little loves','still not enough.','a hundred reasons, and i could still write a hundred more. happy flying, iyan. i love you. ♡','Play again','✦')}
+function ending(){panel('end','100 / 100 little loves','still not enough.','a hundred reasons, and i could still write a hundred more. happy flying, iyan. i love you. ♡ happy mensive, adek!','Play again','✦')}
 function showLove(animate=false){if(!unlocked){$('loveLabel').textContent='one gate, one little love';$('loveText').textContent='a hundred little things waiting for you. ♡';$('loveText').classList.remove('reveal');return;}$('loveLabel').textContent='little love '+String(unlocked).padStart(2,'0')+' / 100';const p=$('loveText');p.textContent=reasons[unlocked-1];if(animate){p.classList.remove('reveal');void p.offsetWidth;p.classList.add('reveal')}}
 function gain(){if(unlocked>=100)return;unlocked++;streak++;sync();tone(740);showLove(true);heartBurst=0.8;if(unlocked===100)ending()}
 function lose(){tone(170);panel('lost','your progress is saved','a little tumble.','You’ve already found '+unlocked+' little loves. No need to start from zero.','Try again')}
